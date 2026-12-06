@@ -78,6 +78,17 @@ jobs:
           PY
           ls -l dist/uniloader/
 
+      - name: Upload star2lte kernel artifacts
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: star2lte-kernel
+          if-no-files-found: error
+          path: |
+            dist/m71-*/*
+            dist/uniloader/boot-s9plus.img
+            dist/uniloader/*
+
       - name: Logs
         if: failure()
         run: |
@@ -131,6 +142,14 @@ jobs:
           sudo apt-get install -y -qq --no-install-recommends qemu-system-arm sshpass zstd
           set -o pipefail
           sudo -E scripts/ci/vm-boot-test.sh /mnt/image-out/s9plus-rootfs.img vda 2>&1 | tee /tmp/vm.log
+
+      - name: Upload star2lte rootfs artifacts
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: star2lte-rootfs
+          if-no-files-found: error
+          path: /mnt/image-out/*
 
       - name: Logs
         if: failure()
